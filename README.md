@@ -6,7 +6,7 @@ Turn Caps Lock into a **Hyper Key**. Hold it and press another key to open an ap
 
 **What's inside**
 
-- **Hyper shortcuts:** any key opens an app, several apps side by side, a folder, a quicklink or a menu command. Anything can use a regular shortcut like ⌥Space instead.
+- **Hyper shortcuts:** any key opens an app, several apps side by side, a folder, a quicklink, a menu command or runs a script. Anything can use a regular shortcut like ⌥Space instead.
 - **Window management:** halves, thirds, quarters, fourths, sixths, center and maximize, plus moving between displays and restoring.
 - **App Search:** apps, commands, folders, quicklinks and system commands in one place, with aliases like `gh`.
 - **App Switcher:** your open apps and their windows in a grid, like ⌘-Tab.
@@ -40,12 +40,17 @@ On the **Shortcuts** page, click a key on the keyboard, or just press it, to giv
 - snap the window you're using to a layout
 - run a menu command in any app
 - open a folder
+- run a script of your own
 - open App Search, the App Switcher, Emoji & Symbols, Snippets, Clipboard History or Kill Process
 - lock the screen, sleep, log out, restart, shut down, empty the Trash, or keep your Mac awake
 
 Anything can use a regular shortcut like **⌥Space** or **⌃⌘L** instead of the Hyper Key. When you record a shortcut, press a key on its own for Hyper + that key, or hold ⌘, ⌃ or ⌥ for a regular shortcut. Regular shortcuts are listed under **Other Shortcuts** at the bottom of the Shortcuts page.
 
 ## Features
+
+### Run Script
+
+Pick any executable file on the **Script** tab (a shell script, a Python script, a compiled binary) and the shortcut runs it in the background, with no Terminal window. The shebang decides the interpreter, and Homebrew's `bin` folders are on its `PATH`. If it exits with an error, a notification shows the exit code and the first line it wrote to stderr. Run `chmod +x` on a script before choosing it.
 
 ### Window Management
 
@@ -199,7 +204,7 @@ Edit it by hand or keep it in your dotfiles. HyperKeys reloads it whenever it ch
 | `windowGap` | `none`, `small`, `medium`, `large`, `extraLarge` |
 | `appSwitcher` | `hold` (⌘-Tab style) or `stayOpen` (navigate with h j k l) |
 | `key` | `a`–`z`, `0`–`9`, `f1`–`f12`, `space`, `tab`, `return`, `delete`, `left`, `right`, `up`, `down`, `backtick`, `minus`, `equals`, `leftBracket`, `rightBracket`, `backslash`, `semicolon`, `quote`, `comma`, `period`, `slash` |
-| action | one of `openApp` (bundle id), `openApps`, `window` (a layout or move such as `leftHalf`, `center`, `topRightSixth`, `nextDisplay`, `restore`), `menu`, `openFolder` (a path; `~` works), `quicklink` (a quicklink's name), or `command` (`appSearch`, `appSwitcher`, `emojiPicker`, `snippets`, `clipboardHistory`, `killProcess`, `menuSearch`, `gifSearch`, `emptyTrash`, or a system command listed below) |
+| action | one of `openApp` (bundle id), `openApps`, `window` (a layout or move such as `leftHalf`, `center`, `topRightSixth`, `nextDisplay`, `restore`), `menu`, `openFolder` (a path; `~` works), `runScript` (an executable's path; `~` works), `quicklink` (a quicklink's name), or `command` (`appSearch`, `appSwitcher`, `emojiPicker`, `snippets`, `clipboardHistory`, `killProcess`, `menuSearch`, `gifSearch`, `emptyTrash`, or a system command listed below) |
 | `snippets` | `name`, `text`, and optional `tags` and `keyword` (typed anywhere, it turns into the snippet). Placeholders (below) are filled in when you paste. |
 | `hotkeys` | regular shortcuts: `shortcut` (`ctrl`, `opt`, `shift`, `cmd` and a key, joined with `+`; needs ⌃, ⌥ or ⌘ unless it's an F key) plus one action, written like in `shortcuts` |
 | `aliases` | `alias` (one word, typed in App Search) plus one action, written like in `shortcuts` |
@@ -233,7 +238,7 @@ System commands: `lockScreen`, `sleep`, `sleepDisplays`, `screenSaver`, `logOut`
 | `hyperkeys://settings/snippets` | opens the HyperKeys window, optionally on a page (`shortcuts`, `windows`, `appSearch`, `snippets`, `quicklinks`, `clipboard`, `hyperKey`, `settings`) |
 | `hyperkeys://pause`, `hyperkeys://resume` | pauses or resumes all shortcuts |
 
-From Terminal: `open "hyperkeys://window/center"`. Any web page can ask to open these links (your browser asks you first), so they only run what a shortcut could. They never paste snippets, click menu items, or open files.
+From Terminal: `open "hyperkeys://window/center"`. Any web page can ask to open these links (your browser asks you first), so they only run what a shortcut could. They never paste snippets, click menu items, open files, or run scripts.
 
 ### Import from Raycast
 
