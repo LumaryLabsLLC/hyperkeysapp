@@ -101,6 +101,7 @@ public struct ConfigDocument: Codable, Equatable, Sendable {
         var openFolder: String?
         var quicklink: String?
         var command: String?
+        var runScript: String?
         var name: String?
         var enabled: Bool?
 
@@ -112,13 +113,14 @@ public struct ConfigDocument: Codable, Equatable, Sendable {
             openFolder = shortcut.openFolder
             quicklink = shortcut.quicklink
             command = shortcut.command
+            runScript = shortcut.runScript
             name = shortcut.name
             enabled = shortcut.enabled
         }
 
         func shortcut(key: String) -> Shortcut {
             Shortcut(key: key, openApp: openApp, openApps: openApps, window: window, menu: menu,
-                     openFolder: openFolder, quicklink: quicklink, command: command, name: name, enabled: enabled)
+                     openFolder: openFolder, quicklink: quicklink, command: command, runScript: runScript, name: name, enabled: enabled)
         }
     }
 
@@ -159,6 +161,7 @@ public struct ConfigDocument: Codable, Equatable, Sendable {
         /// "appSearch", "appSwitcher", "emojiPicker", "snippets", "clipboardHistory", "killProcess", "menuSearch", "emptyTrash",
         /// "lockScreen", "sleep", "logOut", "restart", "shutDown" or "caffeinate".
         public var command: String?
+        public var runScript: String?
         /// Display name for `openApp` / `openApps`.
         public var name: String?
         /// Set to false to keep a shortcut without it doing anything.
@@ -412,6 +415,9 @@ public enum ConfigCodec {
             shortcut.quicklink = name
         case .system(let action):
             shortcut.command = action.rawValue
+        case .runScript(let path, let name):
+            shortcut.runScript = path
+            shortcut.name = name
         case .none:
             return nil
         }
@@ -462,6 +468,9 @@ public enum ConfigCodec {
         if let quicklink = shortcut.quicklink {
             return .quicklink(name: quicklink)
         }
+        if let script = shortcut.runScript {
+            return .runScript(path: script, name: shortcut.name)
+        }
         if let command = shortcut.command {
             switch command {
             case "appSearch": return .appSearch
@@ -481,7 +490,7 @@ public enum ConfigCodec {
                 return nil
             }
         }
-        warnings.append("\(label) has no action (openApp, openApps, window, menu, openFolder, quicklink or command).")
+        warnings.append("\(label) has no action (openApp, openApps, window, menu, openFolder, quicklink, runScript or command).")
         return nil
     }
 

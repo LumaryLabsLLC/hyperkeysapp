@@ -138,6 +138,12 @@ public struct BindingPresentation: Equatable, Sendable {
             windowPosition = nil
             systemAction = action
 
+        case .runScript(let path, let name):
+            title = ScriptRunner.title(path: path, name: name)
+            subtitle = path
+            appBundleIds = []
+            windowPosition = nil
+
         case .none:
             return nil
         }
@@ -171,6 +177,7 @@ public struct BindingPresentation: Equatable, Sendable {
         case .quicklink: "Open \(title)"
         case .system: title
         case .emptyTrash: "Empty the Trash"
+        case .script: "Run \(title)"
         }
     }
 }
@@ -201,7 +208,7 @@ public struct BindingIcon: View {
             } else {
                 AppIconStack(icons: presentation.icons, size: size)
             }
-        case .appSearch, .appSwitcher, .emojiPicker, .snippets, .clipboardHistory, .killProcess, .menuSearch, .gifSearch, .emptyTrash, .system:
+        case .appSearch, .appSwitcher, .emojiPicker, .snippets, .clipboardHistory, .killProcess, .menuSearch, .gifSearch, .emptyTrash, .system, .script:
             IconTile(symbol: presentation.symbol, color: presentation.kind.color, size: size)
         case .menu:
             ZStack(alignment: .bottomTrailing) {

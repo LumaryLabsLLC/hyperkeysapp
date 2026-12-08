@@ -38,7 +38,7 @@ extension Color {
 
 /// The four things a shortcut can do, each with a consistent color and symbol.
 public enum ActionKind: CaseIterable, Sendable {
-    case app, appGroup, window, menu, folder, quicklink, appSearch, appSwitcher, emojiPicker, snippets, clipboardHistory, killProcess, menuSearch, gifSearch, emptyTrash, system
+    case app, appGroup, window, menu, folder, quicklink, appSearch, appSwitcher, emojiPicker, snippets, clipboardHistory, killProcess, menuSearch, gifSearch, emptyTrash, system, script
 
     public init?(_ action: BoundAction) {
         switch action {
@@ -58,6 +58,7 @@ public enum ActionKind: CaseIterable, Sendable {
         case .gifSearch: self = .gifSearch
         case .quicklink: self = .quicklink
         case .system: self = .system
+        case .runScript: self = .script
         case .none: return nil
         }
     }
@@ -80,6 +81,7 @@ public enum ActionKind: CaseIterable, Sendable {
         case .quicklink: "Quicklink"
         case .emptyTrash: "Empty Trash"
         case .system: "System"
+        case .script: "Run Script"
         }
     }
 
@@ -101,6 +103,7 @@ public enum ActionKind: CaseIterable, Sendable {
         case .quicklink: "link"
         case .emptyTrash: "trash.fill"
         case .system: "power"
+        case .script: "terminal.fill"
         }
     }
 
@@ -122,6 +125,7 @@ public enum ActionKind: CaseIterable, Sendable {
         case .quicklink: Color(red: 0.13, green: 0.59, blue: 0.95)
         case .emptyTrash: .gray
         case .system: Color(red: 0.42, green: 0.47, blue: 0.56)
+        case .script: Color(red: 0.55, green: 0.75, blue: 0.15)
         }
     }
 }

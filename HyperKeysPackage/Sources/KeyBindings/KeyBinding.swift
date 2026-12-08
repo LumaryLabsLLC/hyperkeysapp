@@ -31,6 +31,7 @@ public enum BoundAction: Codable, Sendable, Hashable {
     case quicklink(name: String)
     /// Lock, sleep, log out, restart, shut down, or keep the Mac awake.
     case system(SystemAction)
+    case runScript(path: String, name: String?)
     case none
 }
 

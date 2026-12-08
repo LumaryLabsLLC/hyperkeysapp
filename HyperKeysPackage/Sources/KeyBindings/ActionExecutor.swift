@@ -120,6 +120,14 @@ public final class ActionExecutor {
             actionLog("System: \(action.title)")
             SystemCommands.run(action)
 
+        case .runScript(let path, let name):
+            actionLog("Running script \(path)")
+            Task {
+                guard let failure = await ScriptRunner.run(path: path) else { return }
+                actionLog("Script \(path) failed: \(failure)")
+                await ScriptRunner.notifyFailure(title: ScriptRunner.title(path: path, name: name), message: failure)
+            }
+
         case .none:
             break
         }

@@ -80,6 +80,7 @@ public struct ActionPicker: View {
         case window = "Window"
         case folder = "Folder"
         case menu = "Menu"
+        case script = "Script"
 
         var id: Self { self }
     }
@@ -96,6 +97,7 @@ public struct ActionPicker: View {
         case .window: .window
         case .menu: .menu
         case .folder: .folder
+        case .script: .script
         default: .app
         }
         _tab = State(initialValue: initialTab)
@@ -125,6 +127,8 @@ public struct ActionPicker: View {
                     FolderActionPicker(currentAction: currentAction, onAssign: onPick)
                 case .menu:
                     MenuActionPicker(currentAction: currentAction, onAssign: onPick)
+                case .script:
+                    ScriptActionPicker(currentAction: currentAction, onAssign: onPick)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
